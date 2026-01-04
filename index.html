@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Driven Web Scraper</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        /* Very dark background with a subtle radial gradient for depth, mimicking a starry sky */
+        background: radial-gradient(at top left, #120A2E 0%, #0B0B1E 70%) no-repeat;
+        min-height: 100vh;
+        color: #e0e7ff; /* Default light text color */
+        font-family: 'Inter', sans-serif; /* A modern font */
+        overflow-x: hidden; /* Prevent horizontal scroll */
+      }
+      /* Optional: Add a subtle star field effect with pseudo-elements or background images */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#ffffff0a 1px, transparent 1px);
+        background-size: 50px 50px;
+        opacity: 0.1;
+        z-index: -1;
+      }
+    </style>
+    <script>
+      // Mimic process.env.API_KEY for local development/testing without a full build process
+      // In a real deployed environment, this would be injected by the build system.
+      window.process = {
+        env: {
+          API_KEY: 'YOUR_GEMINI_API_KEY_HERE', // Replace with a valid API key for local testing
+        },
+      };
+
+      // Mock the window.aistudio object for API key selection in a local environment
+      window.aistudio = window.aistudio || {};
+      window.aistudio.hasSelectedApiKey = async () => {
+        console.log('Mock: Checking if API key is selected.');
+        // In a real environment, this would check if a key from a paid project is selected.
+        // For prototype, assume true if API_KEY is present.
+        return Promise.resolve(!!window.process.env.API_KEY && window.process.env.API_KEY !== 'YOUR_GEMINI_API_KEY_HERE');
+      };
+      window.aistudio.openSelectKey = async () => {
+        console.log('Mock: Opening API key selection dialog.');
+        // In a real environment, this would open a dialog for the user to select an API key.
+        // For prototype, we'll just log and assume success.
+        alert('Please imagine a dialog opening to select a Google API Key. For this prototype, ensure process.env.API_KEY is set in index.html for Gemini features.');
+        window.process.env.API_KEY = prompt('Enter your Gemini API Key (e.g., from a paid GCP project):', window.process.env.API_KEY);
+        // Simulate immediate success after prompt for prototype
+        return Promise.resolve();
+      };
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0"
+  }
+}
+</script>
+</head>
+<body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
